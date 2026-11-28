@@ -56,7 +56,9 @@ function parseFeed(xml) {
   return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, it]) => {
     const title = decode(tag(it, "title"));
     const link = decode(tag(it, "link")).split("?")[0];
-    const html = decode(tag(it, "content:encoded") || tag(it, "description") || "");
+    const html = decode(
+      tag(it, "content:encoded") || tag(it, "description") || ""
+    );
     const tags = [...it.matchAll(/<category>([\s\S]*?)<\/category>/g)].map(
       (m) => decode(m[1])
     );
@@ -65,7 +67,11 @@ function parseFeed(xml) {
 
     // Extract first meaningful text paragraph as summary
     const paras = (html.match(/<p>([\s\S]*?)<\/p>/gi) || [])
-      .map((p) => decode(p.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim())
+      .map((p) =>
+        decode(p.replace(/<[^>]+>/g, " "))
+          .replace(/\s+/g, " ")
+          .trim()
+      )
       .filter((p) => p.length > 30);
     const para = paras[0] || "";
 

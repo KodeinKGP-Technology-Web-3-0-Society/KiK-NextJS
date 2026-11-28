@@ -1,236 +1,153 @@
 "use client";
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import Logo from "../../../public/KIK_logo-removebg.png";
-import { Poppins } from "next/font/google";
 import IonIcon from "../utils/ionicon";
 
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-poppins",
-  display: "swap",
-});
+const SOCIAL_LINKS = [
+  {
+    name: "logo-facebook",
+    href: "https://www.facebook.com/kodeinkgp?mibextid=ZbWKwL",
+    label: "Facebook",
+  },
+  {
+    name: "logo-instagram",
+    href: "https://www.instagram.com/kodeinkgp_iitkgp?igsh=cmhyMXM3YTA5YzZm",
+    label: "Instagram",
+  },
+  {
+    name: "logo-linkedin",
+    href: "https://www.linkedin.com/company/kodeinkgp/",
+    label: "LinkedIn",
+  },
+  {
+    name: "logo-medium",
+    href: "https://medium.com/@kodeinkgp",
+    label: "Medium",
+  },
+  {
+    name: "logo-whatsapp",
+    href: "https://chat.whatsapp.com/IFt69sSqZsu7FlRWl3EIbk",
+    label: "WhatsApp",
+  },
+];
+
+const RESOURCE_COLUMNS = [
+  {
+    title: "Blockchain",
+    links: [
+      { name: "CryptoZombies", href: "https://cryptozombies.io" },
+      { name: "Speedrun Ethereum", href: "https://speedrunethereum.com" },
+      { name: "Ethernaut", href: "https://ethernaut.openzeppelin.com" },
+      { name: "Cyfrin Updraft", href: "https://updraft.cyfrin.io" },
+      { name: "Patrick Collins (YouTube)", href: "https://www.youtube.com/@PatrickAlphaC" },
+    ],
+  },
+  {
+    title: "AI & Machine Learning",
+    links: [
+      { name: "Hugging Face Learn", href: "https://huggingface.co/learn" },
+      { name: "Karpathy: Zero to Hero", href: "https://karpathy.ai/zero-to-hero.html" },
+      { name: "Kaggle Learn", href: "https://www.kaggle.com/learn" },
+      { name: "TensorFlow Playground", href: "https://playground.tensorflow.org" },
+      { name: "3Blue1Brown (YouTube)", href: "https://www.youtube.com/@3blue1brown" },
+    ],
+  },
+  {
+    title: "Web Development",
+    links: [
+      { name: "The Odin Project", href: "https://www.theodinproject.com" },
+      { name: "Scrimba", href: "https://scrimba.com" },
+      { name: "roadmap.sh", href: "https://roadmap.sh" },
+      { name: "MDN: Learn Web Dev", href: "https://developer.mozilla.org/en-US/docs/Learn_web_development" },
+      { name: "Fireship (YouTube)", href: "https://www.youtube.com/@Fireship" },
+    ],
+  },
+];
 
 export default function Footer() {
   return (
-    <div
-      id="footer"
-      className={`mt-8 flex flex-wrap items-center justify-between bg-transparent text-left text-white ${poppins.variable} border border-[#01011b] border-t-[#3f3e45]`}
-    >
-      <div className="mx-10 my-4 px-8 py-3 sm:mx-4" id="footerItem1">
-        <div className="mb-2 flex flex-col justify-center">
-          <Image src={Logo} alt="KiK Logo" id="KiKLogo" className="w-[50px]" />
-          <h2 className="mt-2 text-2xl font-extrabold">KodeinKGP</h2>
+    <footer id="footer" className="border-t border-[#1e2333] bg-[#08090d] text-[#f8fafc]">
+      <div className="mx-auto max-w-6xl px-5 pt-14 pb-10 md:px-8">
+        <div className="grid gap-10 lg:grid-cols-[1.4fr_2fr]">
+          {/* Brand info */}
+          <div className="space-y-4">
+            <Link href="/" className="inline-flex items-center gap-3">
+              <Image src={Logo} alt="KiK Logo" className="h-10 w-10 object-contain" />
+              <div>
+                <span className="block text-xl font-bold tracking-tight text-[#f8fafc]">KodeinKGP</span>
+                <span className="font-mono text-xs text-[var(--accent)]">Technology Web 3.0 Society</span>
+              </div>
+            </Link>
+            <p className="max-w-sm text-sm leading-6 text-[#94a3b8]">
+              Indian Institute of Technology Kharagpur,
+              <br />
+              West Bengal - 721302
+            </p>
+            <div className="flex items-center gap-3 pt-2">
+              {SOCIAL_LINKS.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={s.label}
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#1e2333] bg-[#11141d] text-[#94a3b8] transition-all hover:border-[var(--accent)] hover:text-[var(--accent)] hover:-translate-y-0.5"
+                >
+                  <IonIcon size="default" name={s.name} className="text-current" />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Resources */}
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+            {RESOURCE_COLUMNS.map((col) => (
+              <div key={col.title}>
+                <p className="font-mono text-xs font-semibold tracking-wider uppercase text-[var(--accent)]">
+                  {col.title}
+                </p>
+                <ul className="mt-4 space-y-2.5">
+                  {col.links.map((link) => (
+                    <li key={link.name}>
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm text-[#94a3b8] transition-colors hover:text-[#f8fafc]"
+                      >
+                        {link.name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="mt-4">
-          <p className="text-md">
-            Indian Institute of Technology Kharagpur,
-            <br />
-            West Bengal - 721302
+
+        {/* Bottom bar */}
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#1e2333] pt-6 sm:flex-row">
+          <p className="font-mono text-xs text-[#94a3b8]">
+            &copy; {new Date().getFullYear()} KodeinKGP. Open source & student-led.
           </p>
-        </div>
-        <div className="my-8 flex flex-wrap">
-          <a
-            className="my-2 mr-4"
-            target="_blank"
-            href="https://www.facebook.com/kodeinkgp?mibextid=ZbWKwL"
-            rel="noreferrer"
-          >
-            <IonIcon
-              size="large"
-              name="logo-facebook"
-              className="text-white"
-            ></IonIcon>
-          </a>
-          <a
-            className="my-2 mr-4"
-            target="_blank"
-            href="https://www.instagram.com/kodeinkgp_iitkgp?igsh=cmhyMXM3YTA5YzZm"
-            rel="noreferrer"
-          >
-            <IonIcon
-              size="large"
-              name="logo-instagram"
-              className="text-white"
-            ></IonIcon>
-          </a>
-          <a
-            className="my-2 mr-4"
-            target="_blank"
-            href="https://www.linkedin.com/company/kodeinkgp/"
-            rel="noreferrer"
-          >
-            <IonIcon
-              size="large"
-              name="logo-linkedin"
-              className="text-white"
-            ></IonIcon>
-          </a>
-          <a
-            className="my-2 mr-4"
-            target="_blank"
-            href="https://medium.com/@kodeinkgp"
-            rel="noreferrer"
-          >
-            <IonIcon
-              size="large"
-              name="logo-medium"
-              className="text-white"
-            ></IonIcon>
-          </a>
-          <a
-            className="my-2 mr-4"
-            target="_blank"
-            href="https://chat.whatsapp.com/IFt69sSqZsu7FlRWl3EIbk"
-            rel="noreferrer"
-          >
-            <IonIcon
-              size="large"
-              name="logo-whatsapp"
-              className="text-white"
-            ></IonIcon>
-          </a>
+          <div className="flex items-center gap-6 font-mono text-xs text-[#94a3b8]">
+            <Link href="/pds" className="hover:text-[#f8fafc] transition-colors">
+              PDS Bank
+            </Link>
+            <Link href="/articles" className="hover:text-[#f8fafc] transition-colors">
+              Articles
+            </Link>
+            <Link href="/teams" className="hover:text-[#f8fafc] transition-colors">
+              Teams
+            </Link>
+            <Link href="/events" className="hover:text-[#f8fafc] transition-colors">
+              Events
+            </Link>
+          </div>
         </div>
       </div>
-
-      <div className="mx-10 my-4 p-4 sm:mx-4" id="footerItem2">
-        <div className="pb-4 text-lg font-bold" id="footerItemElement1">
-          Blockchain
-        </div>
-        <div className="my-2">
-          <a
-            className="text-[wheat] no-underline"
-            href="https://www.youtube.com/watch?v=gyMwXuJrbJQ"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            freeCodeCamp
-          </a>
-        </div>
-        <div className="my-2">
-          <a
-            className="text-[wheat] no-underline"
-            href="https://www.youtube.com/@CodeEater21/videos"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Code Eater
-          </a>
-        </div>
-        <div className="my-2">
-          <a
-            className="text-[wheat] no-underline"
-            href="https://www.youtube.com/@WhiteboardCrypto"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Whiteboard Crypto
-          </a>
-        </div>
-        <div className="my-2">
-          <a
-            className="text-[wheat] no-underline"
-            href="https://www.youtube.com/@Finematics"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Finematics
-          </a>
-        </div>
-      </div>
-
-      <div className="mx-10 my-4 p-4 sm:mx-4" id="footerItem3">
-        <div className="pb-4 text-lg font-bold" id="footerItemElement1">
-          Machine Learning
-        </div>
-        <div className="my-2">
-          <a
-            className="text-[wheat] no-underline"
-            href="https://www.youtube.com/@Deeplearningai"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            DeepLearningAI
-          </a>
-        </div>
-        <div className="my-2">
-          <a
-            className="text-[wheat] no-underline"
-            href="https://www.youtube.com/@SirajRaval/about"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Siraj Raval
-          </a>
-        </div>
-        <div className="my-2">
-          <a
-            className="text-[wheat] no-underline"
-            href="https://www.youtube.com/@sentdex/playlists"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            sentdex
-          </a>
-        </div>
-        <div className="my-2">
-          <a
-            className="text-[wheat] no-underline"
-            href="https://www.youtube.com/@coreyms/about"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Corey Schafer
-          </a>
-        </div>
-      </div>
-
-      <div className="mx-10 my-4 p-4 sm:mx-4" id="footerItem4">
-        <div className="pb-4 text-lg font-bold" id="footerItemElement1">
-          Web Development
-        </div>
-        <div className="my-2">
-          <a
-            className="text-[wheat] no-underline"
-            href="https://www.youtube.com/playlist?list=PLu0W_9lII9agiCUZYRsvtGTXdxkzPyItg"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            CodeWithHarry
-          </a>
-        </div>
-        <div className="my-2">
-          <a
-            className="text-[wheat] no-underline"
-            href="https://www.youtube.com/playlist?list=PLfqMhTWNBTe3H6c9OGXb5_6wcc1Mca52n"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Apna College
-          </a>
-        </div>
-        <div className="my-2">
-          <a
-            className="text-[wheat] no-underline"
-            href="https://www.youtube.com/playlist?list=PL4cUxeGkcC9ivBf_eKCPIAYXWzLlPAm6G"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            net ninja
-          </a>
-        </div>
-        <div className="my-2">
-          <a
-            className="text-[wheat] no-underline"
-            href="https://www.youtube.com/playlist?list=PLillGF-RfqbZTASqIqdvm1R5mLrQq79CU"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Traversy Media
-          </a>
-        </div>
-      </div>
-    </div>
+    </footer>
   );
 }

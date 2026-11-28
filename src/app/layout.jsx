@@ -60,8 +60,12 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`dark ${geistSans.variable} ${geistMono.variable}`} style={{ colorScheme: "dark" }}>
+    <html lang="en" suppressHydrationWarning className={`dark ${geistSans.variable} ${geistMono.variable}`} style={{ colorScheme: "dark" }}>
       <head>
+        {/* marks that JS runs, so reveal animations can start hidden (see globals.css) */}
+        <script
+          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
+        />
         <link
           href="https://fonts.googleapis.com/css2?family=Victor+Mono:wght@400;700&display=swap"
           rel="stylesheet"

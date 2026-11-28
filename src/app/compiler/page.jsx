@@ -1,6 +1,6 @@
 import CompilerClient from "./CompilerClient";
 import Link from "next/link";
-import { Terminal, Shield, Zap, BookOpen, Cpu, Sparkles, CheckCircle2 } from "lucide-react";
+import { Zap, Cpu } from "lucide-react";
 
 export const metadata = {
   title: "Online C / C++ Compiler – Fast In-Browser WebAssembly IDE",
@@ -83,34 +83,7 @@ export default function CompilerPage() {
       {/* SEO & Technical Overview Section */}
       <section className="border-t border-[#1e2333] bg-[#0b0d13] px-5 py-16 font-sans text-[#f8fafc] md:px-8">
         <div className="mx-auto max-w-7xl">
-          <div className="mb-12 max-w-2xl">
-            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-              Architecture & Capabilities
-            </span>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#f8fafc] sm:text-3xl">
-              Zero-Latency In-Browser C & C++ Compilation
-            </h2>
-            <p className="mt-3 text-sm leading-6 text-[#94a3b8]">
-              Engineered specifically for engineering students at IIT Kharagpur and developers worldwide,
-              this compiler eliminates fragile remote servers and slow queue times by executing Clang directly
-              inside your browser sandbox via WebAssembly.
-            </p>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-3">
-            <div className="rounded-xl border border-[#1e2333] bg-[#11141d] p-6">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--accent)]/30 bg-[var(--accent)]/10 text-[var(--accent)]">
-                <Shield size={18} />
-              </div>
-              <h3 className="mt-4 font-mono text-base font-semibold text-[#f8fafc]">
-                100% Private & Local
-              </h3>
-              <p className="mt-2 text-xs leading-5 text-[#94a3b8]">
-                Your source code is never uploaded to any remote server or third-party cloud.
-                All parsing, compilation, and execution happens strictly in your device's memory.
-              </p>
-            </div>
-
+          <div className="grid gap-6 md:grid-cols-2">
             <div className="rounded-xl border border-[#1e2333] bg-[#11141d] p-6">
               <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--accent)]/30 bg-[var(--accent)]/10 text-[var(--accent)]">
                 <Cpu size={18} />

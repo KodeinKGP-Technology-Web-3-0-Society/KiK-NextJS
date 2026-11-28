@@ -4,7 +4,6 @@ import Focus from "@/Components/Landing/Focus";
 import PdsBanner from "@/Components/Landing/PdsBanner";
 import Events from "@/Components/Landing/Events";
 import Blog from "@/Components/Landing/Blog";
-import PetCat from "@/Components/utils/PetCat";
 
 // Blog section reads Medium; refresh the page at most once an hour.
 export const revalidate = 3600;
@@ -18,7 +17,6 @@ export default function Home() {
       <PdsBanner />
       <Events />
       <Blog />
-      <PetCat />
     </main>
   );
 }

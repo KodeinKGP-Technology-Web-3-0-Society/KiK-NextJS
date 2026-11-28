@@ -1,5 +1,6 @@
 import { getArticles } from "@/lib/articles";
 import { Section, TextLink } from "./ui";
+import Reveal from "./Reveal";
 
 // Latest three posts, pulled live from Medium (refreshed hourly, saved list as fallback).
 export default async function Blog() {
@@ -7,9 +8,9 @@ export default async function Blog() {
   return (
     <Section label="From the blog" title="Read what our members have written.">
       <div className="grid gap-x-6 gap-y-10 md:grid-cols-3">
-        {LATEST.map((a) => (
+        {LATEST.map((a, i) => (
+          <Reveal key={a.link} delay={i * 120}>
           <a
-            key={a.link}
             href={a.link}
             target="_blank"
             rel="noopener noreferrer"
@@ -37,6 +38,7 @@ export default async function Blog() {
               Read on Medium <span aria-hidden="true">&rarr;</span>
             </span>
           </a>
+          </Reveal>
         ))}
       </div>
       <div className="mt-12">

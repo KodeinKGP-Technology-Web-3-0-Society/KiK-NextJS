@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Laptop from "./Laptop";
+import Reveal from "./Reveal";
 
 const LINKS = [
   { href: "/pds/lab", label: "Lab problems" },
@@ -10,7 +11,7 @@ export default function PdsBanner() {
   return (
     <section className="border-t border-[#1e2333]">
       <div className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-20">
-        <div className="grid items-center gap-8 overflow-hidden rounded-xl border border-[#1e2333] bg-[#11141d] p-5 text-[#f8fafc] sm:p-7 md:grid-cols-[1.2fr_1fr] md:p-12">
+        <Reveal className="grid items-center gap-8 overflow-hidden rounded-xl border border-[#1e2333] bg-[#11141d] p-5 text-[#f8fafc] sm:p-7 md:grid-cols-[1.2fr_1fr] md:p-12">
           <div>
             <p className="font-mono text-xs font-semibold tracking-wide text-[var(--accent)]">
               PDS Bank &bull; for first-years
@@ -40,8 +41,10 @@ export default function PdsBanner() {
               ))}
             </div>
           </div>
-          <Laptop />
-        </div>
+          <Reveal delay={200} y={24}>
+            <Laptop />
+          </Reveal>
+        </Reveal>
       </div>
     </section>
   );

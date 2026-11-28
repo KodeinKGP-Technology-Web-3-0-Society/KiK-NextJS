@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import events from "../../data/events/EventsData.json";
 import { Section, TextLink } from "./ui";
+import Reveal from "./Reveal";
 
 // A mix of hackathons, contests and workshops from EventsData.json
 const PICK = [1, 2, 8, 3, 9, 10]; // dekodeX first: most recent
@@ -84,8 +85,8 @@ export default function Events() {
       <div className="rounded-lg border border-[#1e2333] bg-[#11141d] px-5 py-12 md:px-10">
         <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((e, i) => (
+            <Reveal key={e.id} delay={(i % 3) * 110} y={26}>
             <Link
-              key={e.id}
               href="/events"
               className={`group relative block bg-[#f8fafc] p-2.5 pb-4 shadow-[0_10px_25px_rgba(0,0,0,0.35)] transition-transform duration-300 hover:z-10 hover:scale-[1.04] hover:rotate-0 sm:${TILT[i]}`}
             >
@@ -118,6 +119,7 @@ export default function Events() {
                 </span>
               </div>
             </Link>
+            </Reveal>
           ))}
         </div>
       </div>

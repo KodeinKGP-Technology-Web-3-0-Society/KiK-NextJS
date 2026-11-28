@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Reveal from "./Reveal";
 
 // Shared homepage primitives. Palette:
 // bg #08090d · panel #11141d · rule #1e2333 · text #f8fafc · muted #94a3b8 · accent var(--accent)
@@ -8,13 +9,17 @@ export function Section({ label, title, children, className = "" }) {
     <section className={`border-t border-[#1e2333] ${className}`}>
       <div className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-20">
         <div className="mb-8 grid gap-2 md:mb-14 md:grid-cols-[180px_1fr] md:gap-4">
-          <p className="font-mono text-xs font-semibold tracking-wider text-[var(--accent)] uppercase md:text-[#94a3b8]">
+          <Reveal as="p" className="font-mono text-xs font-semibold tracking-wider text-[var(--accent)] uppercase md:text-[#94a3b8]">
             {label}
-          </p>
+          </Reveal>
           {title && (
-            <h2 className="max-w-2xl text-2xl leading-tight font-semibold tracking-tight text-[#f8fafc] sm:text-3xl md:text-4xl">
+            <Reveal
+              as="h2"
+              delay={90}
+              className="max-w-2xl text-2xl leading-tight font-semibold tracking-tight text-[#f8fafc] sm:text-3xl md:text-4xl"
+            >
               {title}
-            </h2>
+            </Reveal>
           )}
         </div>
         {children}

@@ -268,16 +268,8 @@ export default function RobotScene() {
       };
       schedule();
 
-      // the cat has come to say hi: react
-      const greet = () => {
-        if (current !== clips.Idle) return;
-        const friendly = ["Wave", "ThumbsUp", "Jump"];
-        play(friendly[Math.floor(Math.random() * friendly.length)], false);
-      };
-      window.addEventListener("robot-cat-nearby", greet);
 
       cleanup = () => {
-        window.removeEventListener("robot-cat-nearby", greet);
         cancelAnimationFrame(raf);
         clearTimeout(auto);
         ro.disconnect();

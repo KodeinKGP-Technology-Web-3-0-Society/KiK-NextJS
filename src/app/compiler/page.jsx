@@ -1,6 +1,4 @@
 import CompilerClient from "./CompilerClient";
-import Link from "next/link";
-import { Zap, Cpu } from "lucide-react";
 
 export const metadata = {
   title: "Online C / C++ Compiler – Fast In-Browser WebAssembly IDE",
@@ -79,93 +77,6 @@ export default function CompilerPage() {
       />
 
       <CompilerClient />
-
-      {/* SEO & Technical Overview Section */}
-      <section className="border-t border-[#1e2333] bg-[#0b0d13] px-5 py-16 font-sans text-[#f8fafc] md:px-8">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid gap-6 md:grid-cols-2">
-            <div className="rounded-xl border border-[#1e2333] bg-[#11141d] p-6">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--accent)]/30 bg-[var(--accent)]/10 text-[var(--accent)]">
-                <Cpu size={18} />
-              </div>
-              <h3 className="mt-4 font-mono text-base font-semibold text-[#f8fafc]">
-                Clang & Standard Library
-              </h3>
-              <p className="mt-2 text-xs leading-5 text-[#94a3b8]">
-                Supports modern C17, C11, C99 and C++20, C++17, C++14 standards. Fully includes
-                standard headers like <span className="font-mono text-[#e2e8f0]">&lt;stdio.h&gt;</span>,{" "}
-                <span className="font-mono text-[#e2e8f0]">&lt;stdlib.h&gt;</span>,{" "}
-                <span className="font-mono text-[#e2e8f0]">&lt;math.h&gt;</span>, and{" "}
-                <span className="font-mono text-[#e2e8f0]">&lt;bits/stdc++.h&gt;</span>.
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-[#1e2333] bg-[#11141d] p-6">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--accent)]/30 bg-[var(--accent)]/10 text-[var(--accent)]">
-                <Zap size={18} />
-              </div>
-              <h3 className="mt-4 font-mono text-base font-semibold text-[#f8fafc]">
-                Interactive Stdin Input
-              </h3>
-              <p className="mt-2 text-xs leading-5 text-[#94a3b8]">
-                Seamlessly feed multi-line inputs to <span className="font-mono text-[#e2e8f0]">scanf()</span> and{" "}
-                <span className="font-mono text-[#e2e8f0]">std::cin</span> via the dedicated input panel before
-                running. Perfect for competitive programming and PDS assignment testcases.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-12 rounded-xl border border-[#1e2333] bg-[#11141d]/70 p-6 md:p-8">
-            <h3 className="font-mono text-sm font-semibold uppercase tracking-wider text-[var(--accent)]">
-              Frequently Asked Questions (FAQ)
-            </h3>
-
-            <div className="mt-6 grid gap-6 md:grid-cols-2">
-              <div>
-                <h4 className="text-sm font-semibold text-[#f8fafc]">
-                  How does this compiler run without a backend server?
-                </h4>
-                <p className="mt-1.5 text-xs leading-5 text-[#94a3b8]">
-                  The compiler uses a WebAssembly port of the LLVM/Clang toolchain running inside a dedicated Web Worker.
-                  The browser compiles the C/C++ code into WebAssembly bytecode and executes it in a secure sandbox.
-                </p>
-              </div>
-
-              <div>
-                <h4 className="text-sm font-semibold text-[#f8fafc]">
-                  Is it compatible with IIT Kharagpur CS10001 / CS11001 PDS?
-                </h4>
-                <p className="mt-1.5 text-xs leading-5 text-[#94a3b8]">
-                  Yes! All 208+ lab problems from the KodeinKGP PDS Archive can be directly compiled, solved, and tested
-                  here with complete accuracy against standard gcc and clang outputs.
-                </p>
-              </div>
-
-              <div>
-                <h4 className="text-sm font-semibold text-[#f8fafc]">
-                  Can I use keyboard shortcuts to run code?
-                </h4>
-                <p className="mt-1.5 text-xs leading-5 text-[#94a3b8]">
-                  Yes, press <kbd className="rounded bg-[#1e2333] px-1.5 py-0.5 font-mono text-[11px] text-[#e2e8f0]">Ctrl + Enter</kbd> (or <kbd className="rounded bg-[#1e2333] px-1.5 py-0.5 font-mono text-[11px] text-[#e2e8f0]">Cmd + Enter</kbd> on macOS) to instantly compile and run.
-                </p>
-              </div>
-
-              <div>
-                <h4 className="text-sm font-semibold text-[#f8fafc]">
-                  Where can I practice structured lab questions?
-                </h4>
-                <p className="mt-1.5 text-xs leading-5 text-[#94a3b8]">
-                  Visit the{" "}
-                  <Link href="/pds/lab" className="text-[var(--accent)] hover:underline">
-                    PDS Lab Archive
-                  </Link>{" "}
-                  to practice categorized questions on loops, arrays, recursion, pointers, sorting, and linked lists.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
     </>
   );
 }
